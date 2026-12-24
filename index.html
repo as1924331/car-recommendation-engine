@@ -17,8 +17,8 @@
 <div class="upload" id="drop"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose or drop a dataset</strong><span>Comma, tab or semicolon separated · max 10 MB</span><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" aria-label="Upload car dataset"><label class="button secondary" for="file">Browse files</label></div>
 <div class="row controls"><button id="demo" class="link" type="button">Try sample data</button><button id="download" class="link" type="button">Download sample CSV</button></div>
 <label for="datasetScale">Dataset values</label><select id="datasetScale"><option value="">Choose a scale</option><option value="z">Already standardized (Z-scores)</option><option value="raw">Raw measurements</option></select>
-<p class="help">Choose the scale used in your file. Standardized values must use the benchmark shown below.</p>
-<details><summary>File format options</summary><label for="delimiter">Delimiter</label><select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select><label for="mapping">Columns</label><select id="mapping"><option value="header">Recognize column headers</option><option value="position">First six columns (original VB.NET layout)</option></select><p class="help">First row must be a header. Expected fields: Name, Price, Acceleration, Braking, Handling, Mileage.</p></details>
+<p class="help">Choose the measurement scale used in your file. Standardized data must use the same reference scale as your preferences.</p>
+<details><summary>File format options</summary><label for="delimiter">Delimiter</label><select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select><label for="mapping">Columns</label><select id="mapping"><option value="header">Recognize column headers</option><option value="position">First six columns (in dataset order)</option></select><p class="help">First row must be a header. Expected fields: Name, Price, Acceleration, Braking, Handling, Mileage.</p></details>
 <div id="dataStatus" class="status" role="status" aria-live="polite">No dataset loaded. Upload a file or try sample data.</div>
 <div id="dataWarnings" class="warnings" aria-live="polite"></div>
 <hr>
@@ -26,7 +26,7 @@
 <form id="preferences">
 <label for="prefScale">Preference values</label><select id="prefScale"><option value="z">Standardized (Z-scores)</option><option value="raw">Raw measurements</option></select>
 <div id="fields" class="fields"></div>
-<p id="prefHelp" class="help">Z = 0 is the benchmark average. Values outside ±3 are allowed.</p>
+<p id="prefHelp" class="help">Z = 0 represents the reference average. Values outside ±3 are accepted.</p>
 <button class="button primary" id="run" type="submit" disabled>Find my top matches <span aria-hidden="true">→</span></button>
 <div id="prefError" class="status error" role="alert" hidden></div>
 </form>
@@ -37,8 +37,8 @@
 <div id="resultStatus" class="result-status" role="status" aria-live="polite">Load a dataset, then enter your preferences to find matches.</div>
 <div id="results"></div>
 <div id="zsummary" hidden><h3>Standardized preference profile</h3><div id="zvalues" class="z-values"></div></div>
-<details class="method"><summary>How recommendations are calculated</summary><p>Raw measurements are converted using Z = (x − μ) / σ. All five attributes receive equal weight. Cars are ranked by ascending Euclidean distance, with input row order breaking exact ties.</p><div class="formula">d = √Σ(z preference − z car)²<br>Fit = max(0, 100 − 20d)%</div><p>Fit is a heuristic similarity score, not a probability. Cluster labels are the original fixed rules—not a fitted clustering model.</p><ol><li>Outlier if handling or braking Z is below −3.</li><li>Luxury / Sports if price Z exceeds 0.4 or mileage Z is below −0.8.</li><li>Otherwise Economy Sedans.</li></ol></details>
-<details class="method"><summary>Original standardization benchmark</summary><p>Both raw preferences and raw dataset rows use these fixed constants from your VB.NET project. Confirm that the source data uses the same units and baseline.</p><div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Mean (μ)</th><th>SD (σ)</th></tr></thead><tbody id="baseline"></tbody></table></div></details>
+<p class="help">Match scores indicate relative similarity to your preferences, not probability. Vehicle segments are assigned using predefined classification rules.</p>
+
 </section></div>
-<footer>All uploaded data and calculations stay in this browser. No database, analytics, external libraries or Statistica required.</footer>
+<footer>All uploaded data and calculations stay in this browser. No files are transmitted or stored on a server.</footer>
 </main></body></html>

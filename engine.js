@@ -1,4 +1,4 @@
-/* Pure recommendation engine, ported from the supplied VB.NET source. */
+/* Car recommendation and data validation engine. */
 (function(root){
 "use strict";
 const features=[

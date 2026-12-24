@@ -13,9 +13,6 @@ const fields=E.features.map((f,i)=>{
  const wrap=document.createElement("div"),label=document.createElement("label"),input=document.createElement("input");
  label.htmlFor="pref"+i;input.id=label.htmlFor;input.type="text";input.inputMode="decimal";input.required=true;input.autocomplete="off";input.value=E.defaults[i];
  wrap.append(label,input);$("fields").append(wrap);
- const tr=document.createElement("tr");
- for(const val of [f.name+" ("+f.unit+")",f.mean,f.sd]){const td=document.createElement("td");td.textContent=val;tr.append(td);}
- $("baseline").append(tr);
  return {input,label,f};
 });
 function clearResults(message){
@@ -63,7 +60,7 @@ for(const id of ["datasetScale","delimiter","mapping"])$(id).addEventListener("c
 function updateLabels(){
  const mode=$("prefScale").value;
  for(const {label,f} of fields)label.textContent=f.name+" ("+(mode==="z"?"Z":f.unit)+")";
- $("prefHelp").textContent=mode==="z"?"Z = 0 is the benchmark average. Values outside ±3 are allowed.":"Use original units: USD, seconds, feet, g and mpg.";
+ $("prefHelp").textContent=mode==="z"?"Z = 0 represents the reference average. Values outside ±3 are accepted.":"Use original units: USD, seconds, feet, g and mpg.";
 }
 function reset(){
  const mode=$("prefScale").value;
